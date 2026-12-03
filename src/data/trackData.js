@@ -10,6 +10,10 @@ export const SHARED_PROFILE = {
   resumePath: '/Praveen_Kumar_Resume.pdf',
   certifications: [
     {
+      issuer: 'Google',
+      items: ['Google Cybersecurity Professional Certificate'],
+    },
+    {
       issuer: 'IIT Madras (NPTEL)',
       items: ['DSA using Python', 'Blockchain and its Applications'],
     },
