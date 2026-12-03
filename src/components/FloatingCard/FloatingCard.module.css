@@ -1,0 +1,28 @@
+.cardWrapper {
+  position: relative;
+  will-change: transform;
+  transform-style: preserve-3d;
+  animation: float var(--float-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  transition: box-shadow var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(calc(-1 * var(--float-intensity, 6px)));
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Disable animation for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cardWrapper {
+    animation: none !important;
+    transform: none !important;
+  }
+}

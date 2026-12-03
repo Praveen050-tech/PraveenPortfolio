@@ -1,0 +1,242 @@
+.perspective {
+  position: relative;
+  perspective: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  z-index: 20;
+}
+
+.card {
+  position: relative;
+  width: 320px;
+  height: 400px;
+  border-radius: 20px;
+  background: #111116;
+  overflow: hidden;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(0, 229, 204, 0.05);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.4s ease;
+}
+
+.card:hover {
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(0, 229, 204, 0.15);
+}
+
+.characterFrame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.characterImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .characterImg {
+  transform: scale(1.05);
+}
+
+/* Glassmorphic border lines */
+.glowBorder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  border: 1.5px solid rgba(0, 229, 204, 0.15);
+  pointer-events: none;
+  z-index: 10;
+  transition: border-color 0.4s ease;
+}
+
+.card:hover .glowBorder {
+  border-color: rgba(0, 229, 204, 0.4);
+}
+
+/* Shimmer overlay */
+.shimmer {
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  z-index: 8;
+  transition: left 0.8s ease;
+}
+
+.card:hover .shimmer {
+  left: 150%;
+}
+
+/* Arc Reactor Chest Core overlapping the blue circle perfectly */
+.reactorCore {
+  position: absolute;
+  bottom: 9.8%;
+  left: 50.3%;
+  transform: translate(-50%, 0) translateZ(30px);
+  width: 54px;
+  height: 54px;
+  background: rgba(0, 229, 204, 0.05);
+  border: 2px solid rgba(0, 229, 204, 0.5);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 12px rgba(0, 229, 204, 0.3),
+    inset 0 0 8px rgba(0, 229, 204, 0.3);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 15;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reactorCore:hover {
+  background: rgba(0, 229, 204, 0.15);
+  border-color: #00ffdf;
+  box-shadow: 
+    0 0 20px rgba(0, 229, 204, 0.6),
+    inset 0 0 12px rgba(0, 229, 204, 0.5);
+}
+
+.innerCore {
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, #ffffff 10%, rgba(0, 229, 204, 0.8) 70%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00e5cc;
+  animation: pulse 1.8s infinite ease-in-out;
+}
+
+.spinningRing {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 229, 204, 0.6);
+  animation: spin 6s linear infinite;
+}
+
+/* Hyper Mode Overrides */
+.hyperMode {
+  border-color: #ff0055 !important;
+  background: rgba(255, 0, 85, 0.15) !important;
+  box-shadow: 
+    0 0 25px rgba(255, 0, 85, 0.7),
+    inset 0 0 12px rgba(255, 0, 85, 0.5) !important;
+}
+
+.hyperMode .innerCore {
+  background: radial-gradient(circle, #ffffff 10%, rgba(255, 0, 85, 0.8) 70%, transparent 100%) !important;
+  box-shadow: 0 0 12px #ff0055 !important;
+}
+
+.hyperMode .spinningRing {
+  border-color: rgba(255, 0, 85, 0.8) !important;
+  animation-duration: 1.5s;
+}
+
+/* Glassmorphic Terminal Label */
+.terminalContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  max-width: 280px;
+  height: 38px;
+  text-align: center;
+}
+
+.terminalDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulseDot 1s infinite alternate;
+}
+
+.terminalMessage {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+
+/* Interactive Screen Flash effect on click */
+.flash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #00e5cc;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes pulseDot {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 280px;
+    height: 350px;
+  }
+  .reactorCore {
+    width: 48px;
+    height: 48px;
+    bottom: 9.8%;
+  }
+  .spinningRing {
+    width: 38px;
+    height: 38px;
+  }
+}

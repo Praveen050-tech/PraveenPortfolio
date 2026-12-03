@@ -1,0 +1,47 @@
+.glassCard {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: 2.5rem 2rem;
+  overflow: hidden;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+  height: 100%;
+}
+
+/* Pseudo element for top reflection shine */
+.shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.innerContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+}
+
+.glassCard:hover {
+  background: var(--glass-hover);
+  border-color: rgba(0, 229, 204, 0.25); /* Muted accent border */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+}
+
+@media (max-width: 480px) {
+  .glassCard {
+    padding: 1.5rem 1.25rem;
+  }
+}

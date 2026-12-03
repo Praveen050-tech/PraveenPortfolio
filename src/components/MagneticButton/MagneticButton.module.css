@@ -1,0 +1,87 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  border: 1px solid transparent;
+  outline: none;
+  will-change: transform;
+}
+
+/* Base Variants */
+.primary {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.outline:hover {
+  background: var(--accent-light);
+  color: var(--text-primary);
+  box-shadow: 0 0 15px rgba(0, 229, 204, 0.1);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.ghost:hover {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border-color: var(--glass-border);
+}
+
+/* Button Sizes */
+.sm {
+  padding: 0.5rem 1.2rem;
+  font-size: 0.75rem;
+  border-radius: 8px;
+}
+
+.md {
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+}
+
+.lg {
+  padding: 1rem 2.2rem;
+  font-size: 1rem;
+}
+
+/* Inner Span for secondary/spring feedback */
+.innerSpan {
+  display: inline-block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Disabled state */
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transform: none !important;
+  }
+}

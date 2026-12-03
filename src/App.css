@@ -1,0 +1,18 @@
+/* App layout styles */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+main {
+  flex-grow: 1;
+}
+
+/* Base utility for scrolling offsets */
+section[id] {
+  scroll-margin-top: 80px;
+}
