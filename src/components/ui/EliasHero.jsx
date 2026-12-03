@@ -962,7 +962,7 @@ export default function EliasHero() {
                     </div>
                   )}
 
-                  <div className="ea-layer ea-layer-portrait ea-layer-base mt-2 lg:mt-0">
+                  <div className="ea-layer ea-layer-portrait ea-layer-base relative z-10 -mt-20 sm:-mt-28 lg:mt-0">
                     <m.div
                       className="ea-portrait-card mx-auto h-96 w-72 overflow-hidden rounded-2xl sm:h-[420px] sm:w-80 lg:mx-0 lg:rounded-none"
                       style={{ x: portraitX }}
