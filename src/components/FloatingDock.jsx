@@ -47,12 +47,12 @@ export default function FloatingDock() {
       </div>
 
       {/* Section Links */}
-      <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 sm:pl-2">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 sm:pl-2">
         {navItems.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="font-mono text-[11px] text-slate-300 transition-colors hover:text-white"
+            className="font-mono text-[10px] text-slate-300 transition-colors hover:text-white sm:text-[11px]"
           >
             {item.label}
           </a>

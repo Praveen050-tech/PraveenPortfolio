@@ -672,7 +672,7 @@ const BLOCK_CSS = `
 .ea-book-caption { margin-top: 12px; }
 .ea-socials { grid-area: socials; }
 .ea-pad { grid-area: pad; position: relative; }
-.ea-pad-inner { display: flex; flex-direction: column; height: 100%; min-height: 300px; }
+.ea-pad-inner { display: flex; flex-direction: column; height: 100%; min-height: 210px; }
 .ea-letter-sheet { position: relative; display: flex; flex: 1; flex-direction: column; padding: 24px 22px 18px; border-radius: 6px; background: #fbf9f5; box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45); }
 .ea-letter-eyebrow { padding-right: 64px; color: #77716e; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
 .ea-letter-stamp { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 70px; height: 70px; border: 2px solid var(--color-ea-accent); border-radius: 50%; color: var(--color-ea-accent); font-size: 10px; font-weight: 700; text-align: center; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(12deg); opacity: 0.35; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, color 0.3s, opacity 0.4s; }
@@ -749,7 +749,7 @@ const BLOCK_CSS = `
 .ea-book-cover-front { justify-content: space-between; padding: 11% 10% 9%; border-radius: 2px 5px 5px 2px; overflow: hidden; background: var(--ea-cover, #171412); color: var(--ea-cover-type, #f6f4f0); box-shadow: inset 3px 0 0 rgb(255 255 255 / 0.25); }
 .ea-book-cover-inside { justify-content: center; gap: 2.5cqh; padding: 0 12%; border-radius: 5px 2px 2px 5px; background: linear-gradient(to left, rgb(23 20 18 / 0.12), transparent 14%), #fbf9f5; transform: rotateY(180deg); }
 .ea-book-inside-title { color: #171412; font-size: 8cqh; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
-.ea-book-title { font-size: 9.6cqh; font-weight: 900; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
+.ea-book-title { font-size: 8.2cqh; font-weight: 900; line-height: 0.94; letter-spacing: -0.02em; text-transform: uppercase; }
 .ea-book-byline { display: flex; align-items: flex-end; justify-content: space-between; font-size: 2.8cqh; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
 .ea-book-art { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
 .ea-book-title, .ea-book-byline { position: relative; }
@@ -962,9 +962,9 @@ export default function EliasHero() {
                     </div>
                   )}
 
-                  <div className="ea-layer ea-layer-portrait ea-layer-base mt-6 lg:mt-0">
+                  <div className="ea-layer ea-layer-portrait ea-layer-base mt-2 lg:mt-0">
                     <m.div
-                      className="ea-portrait-card mx-auto h-80 w-60 overflow-hidden rounded-2xl lg:mx-0 lg:rounded-none"
+                      className="ea-portrait-card mx-auto h-96 w-72 overflow-hidden rounded-2xl sm:h-[420px] sm:w-80 lg:mx-0 lg:rounded-none"
                       style={{ x: portraitX }}
                       initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.05 }}
                       animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
