@@ -65,7 +65,7 @@ export const TRACK_DATA = {
         impact: 'Real-time Layer-2 subnet monitoring daemon with automated IP-to-MAC resolution, rogue device isolation, and SQLite incident logging.',
         tech: ['Network Security', 'Python', 'ARP Forensics', 'SOC UI'],
         github: 'https://github.com/Praveen050-tech',
-        demo: null,
+        demo: 'https://l2unmasker.vercel.app/',
       },
       {
         id: 'capstone-kernel-auditing',
