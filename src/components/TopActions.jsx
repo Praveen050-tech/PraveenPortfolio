@@ -6,20 +6,12 @@ import { useTrack } from '../context/TrackContext';
 
 export default function TopActions() {
   const [copied, setCopied] = useState(false);
-  const [showOnboarding, setShowOnboarding] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return !sessionStorage.getItem('roleHintSeen');
-    }
-    return true;
-  });
+  const [showOnboarding, setShowOnboarding] = useState(true);
   const { activeTrack, setActiveTrack, darkMode, toggleDarkMode } = useTrack();
   const isCyber = activeTrack === 'cyber';
 
   const dismissOnboarding = () => {
     setShowOnboarding(false);
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem('roleHintSeen', '1');
-    }
   };
 
   useEffect(() => {
@@ -77,16 +69,25 @@ export default function TopActions() {
         </button>
       </div>
 
-      {/* App-style Onboarding Pop-up (auto-dismisses once seen) */}
+      {/* App-style Onboarding Pop-up with faded backdrop (appears every visit) */}
       <AnimatePresence>
         {showOnboarding && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.95 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed left-1/2 top-16 z-50 w-[90%] max-w-xs -translate-x-1/2 rounded-2xl border border-slate-300/80 bg-white/95 p-3.5 shadow-2xl backdrop-blur-xl dark:border-white/15 dark:bg-[#0F172A]/95 sm:top-[74px]"
-          >
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={dismissOnboarding}
+              className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.95 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed left-1/2 top-16 z-50 w-[90%] max-w-xs -translate-x-1/2 rounded-2xl border border-slate-300/80 bg-white/95 p-3.5 shadow-2xl backdrop-blur-xl dark:border-white/15 dark:bg-[#0F172A]/95 sm:top-[74px]"
+            >
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F172A] dark:text-white">
@@ -129,6 +130,7 @@ export default function TopActions() {
               </button>
             </div>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
 
