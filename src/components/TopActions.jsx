@@ -57,6 +57,15 @@ export default function TopActions() {
         </button>
       </div>
 
+      {/* Dual-Role Visitor Hint */}
+      <button
+        type="button"
+        onClick={() => setActiveTrack(isCyber ? 'fullstack' : 'cyber')}
+        className="fixed left-1/2 top-16 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-300/60 bg-white/85 px-3 py-1 font-mono text-[10px] text-slate-600 backdrop-blur-md transition-colors hover:border-slate-400 hover:text-[#0F172A] dark:border-white/10 dark:bg-[#0F172A]/80 dark:text-slate-300 dark:hover:text-white sm:top-[72px] sm:text-[11px]"
+      >
+        2 Roles Available · <span className={isCyber ? 'text-[#10B981]' : 'text-[#FF5500]'}>Tap to switch</span> to {isCyber ? 'AI & Full-Stack' : 'Cybersecurity'}
+      </button>
+
       <div className="fixed right-4 top-4 z-40 flex items-center gap-2 sm:right-6 sm:top-6">
       <button
         type="button"
