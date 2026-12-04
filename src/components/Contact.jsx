@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, Send, Download } from 'lucide-react';
-import { SHARED_PROFILE as PROFILE } from '../data/trackData';
+import { SHARED_PROFILE as PROFILE, TRACK_DATA } from '../data/trackData';
 import { useTrack } from '../context/TrackContext';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 
@@ -153,8 +153,8 @@ export default function Contact() {
               </button>
 
               <a
-                href={PROFILE.resumePath}
-                download="Praveen_Kumar_Resume.pdf"
+                href={TRACK_DATA[activeTrack].resumePath}
+                download={TRACK_DATA[activeTrack].resumeFilename}
                 className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300 hover:text-[#FF5500]"
               >
                 <Download className="h-3.5 w-3.5" />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Download, Moon, Shield, Sun, X, Zap } from 'lucide-react';
-import { SHARED_PROFILE } from '../data/trackData';
+import { SHARED_PROFILE, TRACK_DATA } from '../data/trackData';
 import { useTrack } from '../context/TrackContext';
 
 export default function TopActions() {
@@ -153,8 +153,8 @@ export default function TopActions() {
       </button>
 
       <a
-        href={SHARED_PROFILE.resumePath}
-        download="Praveen_Kumar_Resume.pdf"
+        href={TRACK_DATA[activeTrack].resumePath}
+        download={TRACK_DATA[activeTrack].resumeFilename}
         className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-xs font-semibold shadow-lg transition-all hover:brightness-110 ${
           isCyber
             ? 'bg-[#10B981] text-slate-950 shadow-[#10B981]/25'

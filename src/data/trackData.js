@@ -32,6 +32,8 @@ export const TRACK_DATA = {
   cyber: {
     id: 'cyber',
     label: 'CYBERSECURITY & SOC',
+    resumePath: '/Praveen_Cybersecurity_Analyst_Resume.pdf',
+    resumeFilename: 'Praveen_Cybersecurity_Analyst_Resume.pdf',
     bgHex: '#060908',
     accentHex: '#10B981',
     secondaryHex: '#06B6D4',
@@ -295,6 +297,8 @@ export const TRACK_DATA = {
   fullstack: {
     id: 'fullstack',
     label: 'AI & FULL-STACK DEV',
+    resumePath: '/Praveen_AI_FullStack_Developer_Resume.pdf',
+    resumeFilename: 'Praveen_AI_FullStack_Developer_Resume.pdf',
     bgHex: '#090807',
     accentHex: '#FF5500',
     secondaryHex: '#F59E0B',
