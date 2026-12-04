@@ -1,12 +1,32 @@
-import { useState } from 'react';
-import { Check, Copy, Download, Moon, Shield, Sun, Zap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Check, Copy, Download, Moon, Shield, Sun, X, Zap } from 'lucide-react';
 import { SHARED_PROFILE } from '../data/trackData';
 import { useTrack } from '../context/TrackContext';
 
 export default function TopActions() {
   const [copied, setCopied] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return !sessionStorage.getItem('roleHintSeen');
+    }
+    return true;
+  });
   const { activeTrack, setActiveTrack, darkMode, toggleDarkMode } = useTrack();
   const isCyber = activeTrack === 'cyber';
+
+  const dismissOnboarding = () => {
+    setShowOnboarding(false);
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('roleHintSeen', '1');
+    }
+  };
+
+  useEffect(() => {
+    if (!showOnboarding) return;
+    const timer = setTimeout(dismissOnboarding, 6500);
+    return () => clearTimeout(timer);
+  }, [showOnboarding]);
 
   const handleCopy = async () => {
     try {
@@ -57,14 +77,60 @@ export default function TopActions() {
         </button>
       </div>
 
-      {/* Dual-Role Visitor Hint */}
-      <button
-        type="button"
-        onClick={() => setActiveTrack(isCyber ? 'fullstack' : 'cyber')}
-        className="fixed left-1/2 top-16 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-300/60 bg-white/85 px-3 py-1 font-mono text-[10px] text-slate-600 backdrop-blur-md transition-colors hover:border-slate-400 hover:text-[#0F172A] dark:border-white/10 dark:bg-[#0F172A]/80 dark:text-slate-300 dark:hover:text-white sm:top-[72px] sm:text-[11px]"
-      >
-        2 Roles Available · <span className={isCyber ? 'text-[#10B981]' : 'text-[#FF5500]'}>Tap to switch</span> to {isCyber ? 'AI & Full-Stack' : 'Cybersecurity'}
-      </button>
+      {/* App-style Onboarding Pop-up (auto-dismisses once seen) */}
+      <AnimatePresence>
+        {showOnboarding && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.95 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed left-1/2 top-16 z-50 w-[90%] max-w-xs -translate-x-1/2 rounded-2xl border border-slate-300/80 bg-white/95 p-3.5 shadow-2xl backdrop-blur-xl dark:border-white/15 dark:bg-[#0F172A]/95 sm:top-[74px]"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F172A] dark:text-white">
+                  2 Roles Available
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  Tap the switcher to explore{' '}
+                  <span className="font-semibold text-[#10B981]">Cybersecurity</span> or{' '}
+                  <span className="font-semibold text-[#FF5500]">AI &amp; Full-Stack</span>.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={dismissOnboarding}
+                aria-label="Dismiss tip"
+                className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <div className="mt-2.5 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTrack(isCyber ? 'fullstack' : 'cyber');
+                  dismissOnboarding();
+                }}
+                className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold text-white transition-all hover:brightness-110 ${
+                  isCyber ? 'bg-[#FF5500]' : 'bg-[#10B981] text-slate-950'
+                }`}
+              >
+                Switch Role
+              </button>
+              <button
+                type="button"
+                onClick={dismissOnboarding}
+                className="rounded-full border border-slate-300 px-3 py-1 font-mono text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10"
+              >
+                Got it
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="fixed right-4 top-4 z-40 flex items-center gap-2 sm:right-6 sm:top-6">
       <button
